@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
-import Button from '@/components/ui/Button';
-import { appApi, AppVersion } from '@/lib/api';
+import Link from 'next/link';
 import { analytics } from '@/lib/analytics';
 
 export default function DownloadPage() {
@@ -82,7 +81,7 @@ export default function DownloadPage() {
 
           {/* Back to Home */}
           <div className="mt-8 text-center">
-            <a
+            <Link
               href="/"
               className="text-primary-gold hover:text-primary-gold-dark transition-colors inline-flex items-center gap-2"
             >
@@ -100,7 +99,7 @@ export default function DownloadPage() {
                 />
               </svg>
               Volver al inicio
-            </a>
+            </Link>
           </div>
         </div>
       </div>

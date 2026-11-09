@@ -57,7 +57,7 @@ export default function DeleteAccountPage() {
                   <strong className="text-primary-gold">Ve a tu perfil</strong> tocando el icono de perfil en la barra de navegación inferior.
                 </li>
                 <li className="pl-2">
-                  <strong className="text-primary-gold">Accede a Configuración</strong> y busca la opción "Eliminar Cuenta".
+                  <strong className="text-primary-gold">Accede a Configuración</strong> y busca la opción &quot;Eliminar Cuenta&quot;.
                 </li>
                 <li className="pl-2">
                   <strong className="text-primary-gold">Confirma tu contraseña</strong> cuando se te solicite para verificar tu identidad.
@@ -172,7 +172,7 @@ export default function DeleteAccountPage() {
                   </a>
                 </p>
                 <p className="text-text-secondary text-sm mt-2">
-                  Incluye en el asunto: "Solicitud de Eliminación de Cuenta - bartop"
+                  Incluye en el asunto: &quot;Solicitud de Eliminación de Cuenta - bartop&quot;
                 </p>
               </div>
             </section>

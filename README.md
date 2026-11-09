@@ -86,3 +86,14 @@ barber-app-landing/
 - Información adicional (gratis, sin registro, fácil instalación)
 - Diseño con gradientes y elementos decorativos
 
+
+## Calidad de la landing y despliegue
+
+- `npm run lint` revisa todo el proyecto; `npm run build` valida tipos y genera producción.
+- Con la landing local levantada, `node scripts/check-local.mjs` comprueba las rutas públicas, metadatos, preload responsivo y destinos de accesibilidad. Son comprobaciones HTTP, no sustituyen pruebas visuales ni de teclado en navegador.
+- Configurar `NEXT_PUBLIC_API_URL` y `NEXT_PUBLIC_SITE_URL` al compilar cada despliegue. La segunda define el origen público de canonical, sitemap y robots; por defecto usa `https://bartopve.vercel.app`.
+- Los estilos editoriales están en `components/sections/styles/mirror-experience.css`: reglas base, variantes responsivas y movimiento reducido. La portada usa imágenes responsivas de Next y prioriza solo la primera foto.
+- La consulta de profesionales admite cancelación, límite de espera de 12 segundos y fallos independientes para barberos y barberías. Las visitas y reintentos descartan respuestas anteriores.
+- Medición añadida: `landing_find_barber` y `landing_scene_selected`. Son clics e intención de reserva, no reservas completadas.
+
+Pendiente de validación en navegador: secuencia al avanzar/retroceder, pantallas pequeñas y bajas, zoom al 200 %, teclado, movimiento reducido y rendimiento con red móvil. Medir LCP, CLS e INP antes de afirmar resultados de rendimiento.

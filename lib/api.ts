@@ -10,10 +10,11 @@ const normalizeApiBaseUrl = (url: string): string => {
     : `${withoutTrailingSlash}/api`;
 };
 
-const API_BASE_URL = normalizeApiBaseUrl(rawApiBaseUrl);
+export const API_BASE_URL = normalizeApiBaseUrl(rawApiBaseUrl);
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 12000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -119,16 +120,16 @@ export const appApi = {
     return await api.get(url);
   },
 
-  getTopBarbers: async (limit: number = 5): Promise<TopBarber[]> => {
+  getTopBarbers: async (limit: number = 5, signal?: AbortSignal): Promise<TopBarber[]> => {
     const response = await api.get<{ success: boolean; data: TopBarber[] }>(
-      `/barbers/best?limit=${limit}`
+      `/barbers/best?limit=${limit}`, { signal }
     );
     return response.data.data;
   },
 
-  getTopWorkplaces: async (limit: number = 5): Promise<TopWorkplace[]> => {
+  getTopWorkplaces: async (limit: number = 5, signal?: AbortSignal): Promise<TopWorkplace[]> => {
     const response = await api.get<{ success: boolean; data: TopWorkplace[] }>(
-      `/workplaces/public/best?limit=${limit}`
+      `/workplaces/public/best?limit=${limit}`, { signal }
     );
     return response.data.data;
   },
