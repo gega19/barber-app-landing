@@ -59,7 +59,7 @@ export default function PaymentMethodSelector({
             <div>
                 <h3 className="text-xl font-bold text-primary-gold mb-2">¿Cómo deseas pagar?</h3>
                 <p className="text-sm text-text-secondary mb-6">
-                    El pago se realizará directamente en el establecimiento.
+                    Elige uno de los métodos disponibles para este barbero. La reserva no realiza cobros automáticos.
                 </p>
             </div>
 
@@ -68,8 +68,8 @@ export default function PaymentMethodSelector({
                     <button
                         key={method.id}
                         onClick={() => onMethodSelect(method.id)}
-                        className={`flex items-center gap-4 p-6 rounded-[2rem] border-2 transition-all duration-500 group relative overflow-hidden ${selectedMethodId === method.id
-                            ? 'border-primary-gold-dark bg-gradient-to-br from-primary-gold-bright/20 via-primary-gold/10 to-primary-gold-muted/20 shadow-[0_15px_40px_rgba(212,175,55,0.15)] scale-[1.02]'
+                        className={`flex items-center gap-4 p-6 rounded-2xl border-2 transition-all duration-500 group relative overflow-hidden ${selectedMethodId === method.id
+                            ? 'border-primary-gold-dark bg-gradient-to-br from-primary-gold-bright/20 via-primary-gold/10 to-primary-gold-muted/20 scale-[1.02]'
                             : 'border-border-gold/10 bg-background-dark/30 hover:border-border-gold/30 hover:bg-background-dark/40'
                             }`}
                     >
@@ -83,17 +83,18 @@ export default function PaymentMethodSelector({
                             {getPaymentIcon(method.type)}
                         </div>
                         <div className="text-left relative z-10">
-                            <h4 className={`font-black text-lg transition-colors ${selectedMethodId === method.id ? 'text-primary-gold-bright' : 'text-text-secondary group-hover:text-text-primary'
+                            <h4 className={`font-semibold text-lg transition-colors ${selectedMethodId === method.id ? 'text-primary-gold-bright' : 'text-text-secondary group-hover:text-text-primary'
                                 }`}>
                                 {getPaymentLabel(method.type, method.name)}
                             </h4>
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary/40 mt-1">
-                                Pago en local
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-text-secondary mt-1">
+                                Método disponible
                             </p>
                         </div>
                     </button>
                 ))}
             </div>
+
         </div>
     );
 }

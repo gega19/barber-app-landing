@@ -78,14 +78,7 @@ export default function TopBarbersAndWorkplaces() {
       section: 'top_barbers_workplaces',
     });
 
-    if (type === 'barber') {
-      router.push(`/booking/${id}`);
-    } else {
-      // For now workplaces also go to booking if they have a primary barber or similar
-      // or we can implement a workplace detail page. 
-      // User specifically asked for "link de citas para agendar".
-      router.push(`/booking/${id}`);
-    }
+    router.push(type === 'barber' ? `/booking/${id}` : `/workplace/${id}`);
   };
 
   // Skeleton loader
@@ -100,7 +93,7 @@ export default function TopBarbersAndWorkplaces() {
   return (
     <div
       ref={sectionRef}
-      className="py-12 relative w-full"
+      id="professionals" className="py-12 relative w-full"
     >
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-primary-gold/5 rounded-full blur-3xl" />
@@ -109,13 +102,16 @@ export default function TopBarbersAndWorkplaces() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4">
         {/* Section Header - Removed, will be integrated in Hero */}
 
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+          <div><p className="text-xs tracking-[.18em] uppercase text-primary-gold font-semibold mb-3">Elige con confianza</p><h2 className="text-3xl md:text-4xl font-semibold tracking-tight">El próximo, tu barbero.</h2><p className="text-text-secondary mt-3">Explora profesionales y encuentra un estilo que vaya contigo.</p></div>
+        </div>
         {/* Tabs */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex bg-background-card/50 backdrop-blur-sm rounded-xl p-1 border border-border-gold/30">
+          <div className="inline-flex bg-background-card/50 backdrop-blur-sm rounded-xl p-1 border border-white/10">
             <button
               onClick={() => handleTabChange('barbers')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${activeTab === 'barbers'
-                ? 'bg-primary-gold text-text-dark shadow-lg'
+              className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === 'barbers'
+                ? 'bg-[#30342f] text-text-primary'
                 : 'text-text-secondary hover:text-text-primary'
                 }`}
             >
@@ -123,8 +119,8 @@ export default function TopBarbersAndWorkplaces() {
             </button>
             <button
               onClick={() => handleTabChange('workplaces')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${activeTab === 'workplaces'
-                ? 'bg-primary-gold text-text-dark shadow-lg'
+              className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === 'workplaces'
+                ? 'bg-[#30342f] text-text-primary'
                 : 'text-text-secondary hover:text-text-primary'
                 }`}
             >
@@ -145,7 +141,7 @@ export default function TopBarbersAndWorkplaces() {
             <p className="text-text-secondary mb-4">{error}</p>
             <button
               onClick={loadData}
-              className="px-6 py-3 bg-primary-gold text-text-dark rounded-lg font-semibold hover:bg-primary-gold-dark transition-colors"
+              className="px-6 py-3 bg-primary-gold text-text-dark rounded-lg font-medium hover:bg-primary-gold-dark transition-colors"
             >
               Reintentar
             </button>

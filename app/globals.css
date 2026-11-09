@@ -9,13 +9,13 @@
   --primary-dark: #0F0F0F;
 
   /* Background Colors */
-  --background-dark: #121212;
-  --background-card: #1A1A1A;
+  --background-dark: #111211;
+  --background-card: #1C1E1B;
   --background-card-dark: #0F0F0F;
 
   /* Text Colors */
-  --text-primary: #E8E8E8;
-  --text-secondary: #9CA3AF;
+  --text-primary: #F4F2EC;
+  --text-secondary: #A6ACA5;
   --text-dark: #0F0F0F;
 
   /* Status Colors */
@@ -136,4 +136,10 @@ html {
 
 .animate-shine {
   animation: shine 2s infinite;
+}
+#professionals, #how-it-works, #for-professionals { scroll-margin-top: 100px; }
+:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

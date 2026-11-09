@@ -9,12 +9,12 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-background-card/80 backdrop-blur-md border-b-2 border-border-gold">
+    <header className="sticky top-0 z-50 bg-background-card/80 backdrop-blur-md border-b border-white/10">
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary-gold ring-offset-2 ring-offset-background-dark">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden ">
               <Image
                 src="/images/logo.png"
                 alt="bartop logo"
@@ -29,8 +29,10 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
-            <Button href="/download" variant="primary" size="sm">
-              Descargar App
+            <Link href="/#professionals" className="text-sm text-text-secondary hover:text-text-primary">Profesionales</Link>
+            <Link href="/#for-professionals" className="text-sm text-text-secondary hover:text-text-primary">Para barberías</Link>
+            <Button href="/#professionals" variant="primary" size="sm">
+              Buscar barbero
             </Button>
           </div>
 
@@ -38,7 +40,8 @@ export default function Header() {
           <button
             className="md:hidden text-text-primary hover:text-primary-gold transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isMenuOpen}
           >
             <svg
               className="w-6 h-6"
@@ -60,7 +63,9 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-3 border-t-2 border-border-gold pt-4">
+          <div className="md:hidden mt-4 pb-4 space-y-3 border-t border-white/10 pt-4">
+            <Link href="/#professionals" onClick={() => setIsMenuOpen(false)} className="block text-sm text-text-primary py-2">Buscar profesional</Link>
+            <Link href="/#for-professionals" onClick={() => setIsMenuOpen(false)} className="block text-sm text-text-primary py-2">Para barberías</Link>
             <Button href="/download" variant="primary" size="sm" className="w-full" onClick={() => setIsMenuOpen(false)}>
               Descargar App
             </Button>

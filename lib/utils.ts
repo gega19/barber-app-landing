@@ -22,3 +22,8 @@ export function formatDate(date: Date | string): string {
   }).format(d);
 }
 
+
+/** Calendar date in the visitor's timezone, without converting it to UTC. */
+export function localDateYmd(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}

@@ -8,7 +8,7 @@ interface CardProps {
 }
 
 export default function Card({ children, className = '', hover = false, onClick }: CardProps) {
-  const baseStyles = 'bg-background-card rounded-xl border-2 border-border-gold p-6';
+  const baseStyles = 'bg-background-card rounded-3xl border border-white/10 p-6';
   const hoverStyles = hover ? 'transition-all duration-300 hover:border-primary-gold hover:shadow-lg hover:shadow-primary-gold/20' : '';
   
   return (

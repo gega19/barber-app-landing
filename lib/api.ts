@@ -19,6 +19,11 @@ export const api = axios.create({
   },
 });
 
+export function mediaUrl(value: string): string {
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${API_BASE_URL.replace(/\/api$/, '')}/${value.replace(/^\/+/, '')}`;
+}
+
 // App Version API
 export interface AppVersion {
   id: string;
@@ -41,10 +46,17 @@ export interface TopBarber {
   avatar?: string | null;
   avatarSeed?: string | null;
   rating: number;
+  reviews?: number;
+  coverImage?: string | null;
+  startingPrice?: number | null;
   specialties?: string[];
   instagramUrl?: string | null;
   tiktokUrl?: string | null;
   workplaceId?: string | null;
+  specialty?: string;
+  price?: number | null;
+  priceCurrencySymbol?: string | null;
+  timezone?: string;
 }
 
 export interface TopWorkplace {
@@ -87,6 +99,7 @@ export interface PaymentMethod {
   id: string;
   name: string;
   type?: string | null;
+  config?: Record<string, unknown> | null;
 }
 
 export const appApi = {
@@ -125,6 +138,16 @@ export const appApi = {
     return response.data.data;
   },
 
+  getWorkplaceById: async (id: string): Promise<TopWorkplace> => {
+    const response = await api.get<{ data: TopWorkplace }>(`/workplaces/public/${id}`);
+    return response.data.data;
+  },
+
+  getBarbersByWorkplace: async (id: string): Promise<TopBarber[]> => {
+    const response = await api.get<{ data: TopBarber[] }>(`/barbers/workplace/${id}`);
+    return response.data.data;
+  },
+
   getBarberServices: async (barberId: string): Promise<Service[]> => {
     const response = await api.get<{ success: boolean; data: Service[] }>(
       `/services/barber/${barberId}`
@@ -139,9 +162,9 @@ export const appApi = {
     return response.data.data.availableSlots;
   },
 
-  getPaymentMethods: async (): Promise<PaymentMethod[]> => {
+  getPaymentMethods: async (barberId: string): Promise<PaymentMethod[]> => {
     const response = await api.get<{ success: boolean; data: PaymentMethod[] }>(
-      '/payment-methods'
+      '/payment-methods', { params: { barberId } }
     );
     return response.data.data;
   },
