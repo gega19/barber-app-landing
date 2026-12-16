@@ -13,7 +13,6 @@ export default function Carousel({
   children,
   className = '',
   showArrows = true,
-  showDots = false,
 }: CarouselProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);

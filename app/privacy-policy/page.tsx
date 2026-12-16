@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { isAxiosError } from 'axios';
 import { appApi } from '@/lib/api';
 
 interface LegalDocument {
@@ -27,9 +29,9 @@ export default function PrivacyPolicyPage() {
       setError(null);
       const response = await appApi.get('/legal/privacy');
       setDocument(response.data.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error loading privacy policy:', err);
-      setError(err.response?.data?.message || 'Error al cargar el documento');
+      setError((isAxiosError<{message?: string}>(err) ? err.response?.data?.message : null) || 'Error al cargar el documento');
     } finally {
       setIsLoading(false);
     }
@@ -51,9 +53,9 @@ export default function PrivacyPolicyPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <p className="text-error mb-4">{error || 'Documento no encontrado'}</p>
-          <a href="/" className="text-primary-gold hover:text-primary-gold-dark">
+          <Link href="/" className="text-primary-gold hover:text-primary-gold-dark">
             Volver al inicio
-          </a>
+          </Link>
         </div>
       </div>
     );

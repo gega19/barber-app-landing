@@ -8,8 +8,8 @@ interface AnalyticsEvent {
   platform: 'app' | 'landing' | 'backend';
   userId?: string | null;
   sessionId?: string | null;
-  properties?: Record<string, any>;
-  metadata?: Record<string, any>;
+  properties?: Record<string, unknown>;
+  metadata?: Record<string, unknown>;
 }
 
 class AnalyticsService {
@@ -39,7 +39,7 @@ class AnalyticsService {
     return newId;
   }
 
-  private getMetadata(): Record<string, any> {
+  private getMetadata(): Record<string, unknown> {
     if (typeof window === 'undefined') return {};
     
     return {
@@ -59,7 +59,7 @@ class AnalyticsService {
   async trackEvent(
     eventName: string,
     eventType: string = 'user_action',
-    properties?: Record<string, any>
+    properties?: Record<string, unknown>
   ): Promise<void> {
     if (typeof window === 'undefined') return;
 
@@ -87,21 +87,21 @@ class AnalyticsService {
     }
   }
 
-  async trackPageView(pageName: string, properties?: Record<string, any>): Promise<void> {
+  async trackPageView(pageName: string, properties?: Record<string, unknown>): Promise<void> {
     await this.trackEvent('page_view', 'user_action', {
       pageName,
       ...properties,
     });
   }
 
-  async trackClick(elementName: string, properties?: Record<string, any>): Promise<void> {
+  async trackClick(elementName: string, properties?: Record<string, unknown>): Promise<void> {
     await this.trackEvent('link_clicked', 'user_action', {
       elementName,
       ...properties,
     });
   }
 
-  async trackDownload(versionId?: string, properties?: Record<string, any>): Promise<void> {
+  async trackDownload(versionId?: string, properties?: Record<string, unknown>): Promise<void> {
     await this.trackEvent('download_started', 'conversion', {
       versionId,
       ...properties,
@@ -137,6 +137,7 @@ class AnalyticsService {
         { events: eventsToSend },
         {
           headers: { 'Content-Type': 'application/json' },
+          timeout: 10000,
         }
       );
     } catch (error) {
@@ -160,7 +161,7 @@ class AnalyticsService {
         
         navigator.sendBeacon(
           apiUrl,
-          JSON.stringify({ events: this.eventQueue })
+          new Blob([JSON.stringify({ events: this.eventQueue })], { type: 'application/json' })
         );
       }
     });

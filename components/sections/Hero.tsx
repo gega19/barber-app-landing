@@ -1,97 +1,54 @@
 'use client';
 
-import React from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Button from '../ui/Button';
+import Link from 'next/link';
+import { ArrowDown, ArrowUpRight, Scissors, MapPin } from 'lucide-react';
+import { appApi, TopWorkplace, mediaUrl } from '@/lib/api';
 import { analytics } from '@/lib/analytics';
-import TopBarbersAndWorkplaces from './TopBarbersAndWorkplaces';
+import Button from '../ui/Button';
 
 export default function Hero() {
+  const [workplace, setWorkplace] = useState<TopWorkplace | null>(null);
+  useEffect(() => {
+    let active = true;
+    appApi.getTopWorkplaces(1).then(items => { if (active) setWorkplace(items[0] || null); }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  const photo = workplace?.banner || workplace?.image;
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background-dark via-background-card to-background-dark" />
-
-      {/* Decorative elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-primary-gold/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary-gold/5 rounded-full blur-3xl" />
-
-      <div className="relative z-10 container mx-auto px-4 py-10 md:py-20 w-full">
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          {/* Logo and App Name */}
-          <div className="flex flex-col items-center mb-8">
-            <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden mb-6 ring-4 ring-primary-gold ring-offset-4 ring-offset-background-dark shadow-2xl shadow-primary-gold/30">
-              <Image
-                src="/images/logo.png"
-                alt="bartop logo"
-                width={128}
-                height={128}
-                className="object-cover"
-                priority
-              />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-primary-gold mb-2 tracking-wide">
-              bartop
-            </h2>
-            <p className="text-lg text-text-secondary">
-              Encuentra a tu barbero ideal
-            </p>
+    <section className="relative overflow-hidden border-b border-white/[.07]">
+      <div className="container mx-auto px-5 py-12 md:py-20 lg:py-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-20 items-center">
+        <div className="max-w-xl">
+          <p className="text-primary-gold text-xs font-semibold tracking-[.22em] uppercase mb-7">Barberos · Barberías · Tu estilo</p>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-.06em] leading-[1.04] mb-7">Un buen <span className="text-primary-gold">corte</span><br />empieza aquí.</h1>
+          <p className="text-text-secondary text-lg leading-relaxed max-w-md mb-9">Encuentra un profesional que entienda tu estilo. Explora sus trabajos, consulta sus servicios y elige cuándo ir.</p>
+          <div className="flex flex-wrap gap-4 items-center">
+            <Button href="#professionals" size="lg" className="gap-3">Encuentra tu barbero <ArrowUpRight size={20} /></Button>
+            <a href="#how-it-works" className="text-sm font-medium inline-flex items-center gap-2 py-3">Así funciona <ArrowDown size={16} /></a>
           </div>
-
-          {/* Badge */}
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-background-card border-2 border-border-gold mb-8">
-            <span className="text-sm text-primary-gold font-semibold">
-              ✨ Disponible ahora para iOS y Android
-            </span>
-          </div>
-
-          {/* Main heading */}
-          <h1 className="text-4xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-text-primary via-primary-gold to-text-primary bg-clip-text text-transparent px-2">
-            Reserva tu cita con los{' '}
-            <span className="text-primary-gold">mejores barberos</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-xl md:text-2xl text-text-secondary mb-8 max-w-2xl mx-auto leading-relaxed">
-            Descubre barberías cerca de ti, explora perfiles de barberos profesionales
-            y reserva tu cita de forma fácil y rápida.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 md:mb-16 px-4 w-full sm:w-auto">
-            <Button
-              href="https://play.google.com/store/apps/details?id=com.bartop.app&hl=es_VE"
-              variant="primary"
-              size="lg"
-              className="w-full sm:w-auto min-w-[220px]"
-              onClick={() => analytics.trackClick('playstore_button_hero', { location: 'hero' })}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L18.66,16.14C20.44,17.12 20.44,18.87 18.66,19.86L6.15,22.74L15.15,13.45L16.81,15.12M15.15,10.55L6.15,1.26L18.66,4.14C20.44,5.13 20.44,6.88 18.66,7.86L16.81,8.88L15.15,10.55M14.41,12L22,12C22.58,12 23.06,12.48 23.06,13.06C23.06,13.63 22.58,14.11 22,14.11L14.41,14.11V12Z" />
-                </svg>
-                <span>Google Play</span>
-              </div>
-            </Button>
-            <Button
-              href="https://apps.apple.com/us/app/bartop/id6760563633"
-              variant="secondary"
-              size="lg"
-              className="w-full sm:w-auto min-w-[220px]"
-              onClick={() => analytics.trackClick('appstore_button_hero', { location: 'hero' })}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,21.97C7.81,22 6.85,20.65 6,19.45C4.35,17 3.09,12.4 4.84,9.39C5.71,7.9 7.23,6.95 8.9,6.93C10.17,6.9 11.36,7.79 12.15,7.79C12.93,7.79 14.38,6.73 15.92,6.89C16.56,6.92 18.36,7.15 19.5,8.82C19.42,8.87 17.31,10.1 17.35,12.6C17.39,15.54 19.86,16.5 19.9,16.5C19.88,16.56 19.5,17.9 18.71,19.5M15.8,3.56C16.47,2.75 16.93,1.6 16.8,0.45C15.82,0.49 14.63,1.1 13.93,1.91C13.31,2.63 12.77,3.8 12.92,5.01C14,5.09 15.13,4.4 15.8,3.56Z" />
-                </svg>
-                <span>App Store</span>
-              </div>
-            </Button>
+          <p className="text-sm text-text-secondary mt-4">Reserva desde la web, también como invitado.</p>
+          <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-x-5 gap-y-3 text-sm text-text-secondary">
+            <span>Lleva Bartop contigo</span>
+            <a className="hover:text-text-primary underline underline-offset-4" href="https://apps.apple.com/us/app/bartop/id6760563633" onClick={() => analytics.trackClick('appstore_button_hero')}>iOS ↗</a>
+            <a className="hover:text-text-primary underline underline-offset-4" href="https://play.google.com/store/apps/details?id=com.bartop.app&hl=es_VE" onClick={() => analytics.trackClick('playstore_button_hero')}>Android ↗</a>
           </div>
         </div>
+        <div className="relative">
+          <div className="relative min-h-[350px] sm:min-h-[450px] rounded-[2rem] overflow-hidden bg-[#252922] border border-white/10">
+            {photo ? <Image src={mediaUrl(photo)} alt={workplace?.name || 'Barbería en Bartop'} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" /> : <div className="absolute inset-0 flex items-center justify-center"><Scissors size={100} strokeWidth={.7} className="text-primary-gold/30" /></div>}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/5 to-black/10" />
+            <span className="absolute left-6 top-6 px-3 py-2 rounded-full bg-black/40 backdrop-blur-md text-white text-xs border border-white/20">Encuentra tu lugar</span>
+            <div className="absolute bottom-0 inset-x-0 p-7 sm:p-9">
+              <p className="text-primary-gold text-xs tracking-widest uppercase mb-3">Cada estilo tiene su lugar</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{workplace?.name || 'Tu próxima barbería favorita.'}</h2>
+              {workplace?.city && <p className="flex items-center gap-2 text-sm text-white/70 mb-5"><MapPin size={16} />{workplace.city}</p>}
+              <Link href={workplace ? `/workplace/${workplace.id}` : '#professionals'} className="inline-flex items-center gap-2 text-sm font-semibold text-white">Conoce al equipo <ArrowUpRight size={18} /></Link>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-4 text-xs text-text-secondary px-2"><span>El estilo lo eliges tú.</span><span>El próximo paso, en Bartop.</span></div>
+        </div>
       </div>
-
     </section>
   );
 }
-

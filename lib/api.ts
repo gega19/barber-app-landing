@@ -10,14 +10,20 @@ const normalizeApiBaseUrl = (url: string): string => {
     : `${withoutTrailingSlash}/api`;
 };
 
-const API_BASE_URL = normalizeApiBaseUrl(rawApiBaseUrl);
+export const API_BASE_URL = normalizeApiBaseUrl(rawApiBaseUrl);
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 12000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+export function mediaUrl(value: string): string {
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${API_BASE_URL.replace(/\/api$/, '')}/${value.replace(/^\/+/, '')}`;
+}
 
 // App Version API
 export interface AppVersion {
@@ -41,10 +47,17 @@ export interface TopBarber {
   avatar?: string | null;
   avatarSeed?: string | null;
   rating: number;
+  reviews?: number;
+  coverImage?: string | null;
+  startingPrice?: number | null;
   specialties?: string[];
   instagramUrl?: string | null;
   tiktokUrl?: string | null;
   workplaceId?: string | null;
+  specialty?: string;
+  price?: number | null;
+  priceCurrencySymbol?: string | null;
+  timezone?: string;
 }
 
 export interface TopWorkplace {
@@ -87,6 +100,7 @@ export interface PaymentMethod {
   id: string;
   name: string;
   type?: string | null;
+  config?: Record<string, unknown> | null;
 }
 
 export const appApi = {
@@ -106,22 +120,32 @@ export const appApi = {
     return await api.get(url);
   },
 
-  getTopBarbers: async (limit: number = 5): Promise<TopBarber[]> => {
+  getTopBarbers: async (limit: number = 5, signal?: AbortSignal): Promise<TopBarber[]> => {
     const response = await api.get<{ success: boolean; data: TopBarber[] }>(
-      `/barbers/best?limit=${limit}`
+      `/barbers/best?limit=${limit}`, { signal }
     );
     return response.data.data;
   },
 
-  getTopWorkplaces: async (limit: number = 5): Promise<TopWorkplace[]> => {
+  getTopWorkplaces: async (limit: number = 5, signal?: AbortSignal): Promise<TopWorkplace[]> => {
     const response = await api.get<{ success: boolean; data: TopWorkplace[] }>(
-      `/workplaces/public/best?limit=${limit}`
+      `/workplaces/public/best?limit=${limit}`, { signal }
     );
     return response.data.data;
   },
 
   getBarberById: async (id: string): Promise<TopBarber> => {
     const response = await api.get<{ success: boolean; data: TopBarber }>(`/barbers/${id}`);
+    return response.data.data;
+  },
+
+  getWorkplaceById: async (id: string): Promise<TopWorkplace> => {
+    const response = await api.get<{ data: TopWorkplace }>(`/workplaces/public/${id}`);
+    return response.data.data;
+  },
+
+  getBarbersByWorkplace: async (id: string): Promise<TopBarber[]> => {
+    const response = await api.get<{ data: TopBarber[] }>(`/barbers/workplace/${id}`);
     return response.data.data;
   },
 
@@ -139,9 +163,9 @@ export const appApi = {
     return response.data.data.availableSlots;
   },
 
-  getPaymentMethods: async (): Promise<PaymentMethod[]> => {
+  getPaymentMethods: async (barberId: string): Promise<PaymentMethod[]> => {
     const response = await api.get<{ success: boolean; data: PaymentMethod[] }>(
-      '/payment-methods'
+      '/payment-methods', { params: { barberId } }
     );
     return response.data.data;
   },

@@ -27,7 +27,7 @@ const features: Feature[] = [
       </svg>
     ),
     title: 'Reserva Fácil',
-    description: 'Reserva tu cita en segundos. Selecciona fecha, hora y servicio. Recibe confirmación instantánea y recordatorios automáticos.',
+    description: 'Reserva tu cita en segundos. Selecciona fecha, hora y servicio. Consulta el estado de tu reserva y recibe recordatorios.',
   },
   {
     icon: (
@@ -35,8 +35,8 @@ const features: Feature[] = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    title: 'Perfiles Verificados',
-    description: 'Todos nuestros barberos están verificados y cuentan con perfiles completos. Revisa sus trabajos, especialidades y calificaciones.',
+    title: 'Conoce a tu barbero',
+    description: 'Explora trabajos, especialidades y reseñas para elegir al profesional que mejor se adapte a lo que buscas.',
   },
   {
     icon: (
@@ -45,7 +45,7 @@ const features: Feature[] = [
       </svg>
     ),
     title: 'Múltiples Métodos de Pago',
-    description: 'Paga de forma segura con diferentes métodos. Soporte para transferencias, efectivo y más opciones de pago.',
+    description: 'Consulta los métodos de pago disponibles para cada barbero y sus instrucciones antes de reservar.',
   },
   {
     icon: (
@@ -105,7 +105,7 @@ export default function Features() {
             <span className="text-primary-gold">un solo lugar</span>
           </h2>
           <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-            Descubre todas las funcionalidades que hacen de Barber App la mejor opción
+            Descubre todas las funcionalidades que hacen de Bartop la mejor opción
             para gestionar tus citas de barbería.
           </p>
         </div>

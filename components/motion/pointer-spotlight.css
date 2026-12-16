@@ -1,0 +1,59 @@
+/* The image is ornamental; no information depends on pointer movement. */
+.spotlight-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #080a08;
+}
+.spotlight-section > :not(.pointer-spotlight) {
+  position: relative;
+  z-index: 1;
+}
+.pointer-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+}
+.pointer-spotlight img {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.pointer-spotlight-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #080a0880, transparent 70%),
+    linear-gradient(0deg, #080a08 0%, transparent 25%, transparent 75%, #080a08);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-spotlight {
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    -webkit-mask-image: radial-gradient(
+      ellipse 380px 330px at var(--light-x, 50%) var(--light-y, 50%),
+      #000 0%,
+      #000c 35%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 380px 330px at var(--light-x, 50%) var(--light-y, 50%),
+      #000 0%,
+      #000c 35%,
+      transparent 100%
+    );
+  }
+  .pointer-spotlight[data-active="true"] {
+    opacity: 0.65;
+  }
+  .spotlight-section:focus-within .pointer-spotlight:not([data-active="true"]) {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer-spotlight {
+    opacity: 0.12;
+    transition: none;
+  }
+}

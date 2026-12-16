@@ -19,15 +19,15 @@ export default function GuestForm({
     return (
         <div className="space-y-8">
             <div className="space-y-3">
-                <h3 className="text-2xl font-black text-primary-gold tracking-tight">Tus datos de contacto</h3>
+                <h3 className="text-2xl font-semibold text-primary-gold tracking-tight">Tus datos de contacto</h3>
                 <p className="text-text-secondary leading-relaxed">
-                    Necesitamos tu nombre y número de teléfono para confirmar tu reserva y enviarte los detalles.
+                    Necesitamos tu nombre y número de teléfono para que el barbero pueda gestionar tu reserva y contactarte.
                 </p>
             </div>
 
             <div className="space-y-6">
                 <div className="space-y-2">
-                    <label className="text-xs font-black text-text-secondary/60 uppercase tracking-[0.2em] ml-1">
+                    <label htmlFor="guest-name" className="text-xs font-semibold text-text-secondary uppercase tracking-wide ml-1">
                         Nombre completo
                     </label>
                     <div className="relative group">
@@ -35,18 +35,21 @@ export default function GuestForm({
                             <User size={20} />
                         </div>
                         <input
+                            id="guest-name"
+                            autoComplete="name"
+                            maxLength={120}
                             type="text"
                             value={name}
                             onChange={(e) => onNameChange(e.target.value)}
                             placeholder="Ej. Juan Pérez"
-                            className="w-full pl-14 pr-5 py-5 bg-background-dark/30 text-text-primary border-2 border-border-gold/20 rounded-2xl focus:outline-none focus:border-primary-gold/50 transition-all duration-300 hover:bg-background-dark/50"
+                            className="w-full pl-14 pr-5 py-5 bg-background-dark/30 text-text-primary border border-white/15 rounded-2xl focus:outline-none focus:border-primary-gold/50 transition-all duration-300 hover:bg-background-dark/50"
                             required
                         />
                     </div>
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-xs font-black text-text-secondary/60 uppercase tracking-[0.2em] ml-1">
+                    <label htmlFor="guest-phone" className="text-xs font-semibold text-text-secondary uppercase tracking-wide ml-1">
                         Número de teléfono
                     </label>
                     <div className="relative group">
@@ -54,11 +57,14 @@ export default function GuestForm({
                             <Phone size={20} />
                         </div>
                         <input
+                            id="guest-phone"
+                            autoComplete="tel"
+                            maxLength={30}
                             type="tel"
                             value={phone}
                             onChange={(e) => onPhoneChange(e.target.value)}
                             placeholder="Ej. +58 412 1234567"
-                            className="w-full pl-14 pr-5 py-5 bg-background-dark/30 text-text-primary border-2 border-border-gold/20 rounded-2xl focus:outline-none focus:border-primary-gold/50 transition-all duration-300 hover:bg-background-dark/50"
+                            className="w-full pl-14 pr-5 py-5 bg-background-dark/30 text-text-primary border border-white/15 rounded-2xl focus:outline-none focus:border-primary-gold/50 transition-all duration-300 hover:bg-background-dark/50"
                             required
                         />
                     </div>

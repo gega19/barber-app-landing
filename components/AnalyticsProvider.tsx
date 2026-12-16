@@ -14,7 +14,7 @@ export default function AnalyticsProvider({ children }: { children: React.ReactN
 
   useEffect(() => {
     // Track scroll depth
-    let scrollDepthTracked = {
+    const scrollDepthTracked = {
       25: false,
       50: false,
       75: false,
@@ -49,7 +49,7 @@ export default function AnalyticsProvider({ children }: { children: React.ReactN
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

@@ -9,7 +9,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background-card-dark border-t-2 border-border-gold">
+    <footer className="bg-background-card-dark border-t border-white/10">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
@@ -84,7 +84,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-8 pt-8 border-t-2 border-border-gold">
+        <div className="mt-8 pt-8 border-t border-white/10">
           <p className="text-text-secondary text-center text-sm">
             © {currentYear} bartop. Todos los derechos reservados.
           </p>

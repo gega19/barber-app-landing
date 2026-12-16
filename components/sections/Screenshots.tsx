@@ -103,7 +103,7 @@ export default function Screenshots() {
             <span className="text-primary-gold">aplicación</span>
           </h2>
           <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-            Explora las diferentes pantallas y funcionalidades de Barber App
+            Explora las diferentes pantallas y funcionalidades de Bartop
           </p>
         </div>
 
